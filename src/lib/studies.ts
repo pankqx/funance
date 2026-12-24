@@ -31,9 +31,9 @@ export function buildStudies(c: Candle[], ids: StudyId[]): { overlays: Overlay[]
   const has = (id: StudyId) => ids.includes(id);
   if (has('sma20')) overlays.push({ values: sma(cl, 20), color: '#38bdf8', label: 'SMA20' });
   if (has('sma50')) overlays.push({ values: sma(cl, 50), color: '#f59e0b', label: 'SMA50' });
-  if (has('sma200')) overlays.push({ values: sma(cl, 200), color: '#e879f9', label: 'SMA200', width: 2 });
+  if (has('sma200')) overlays.push({ values: sma(cl, 200), color: '#f97316', label: 'SMA200', width: 2 });
   if (has('ema9')) overlays.push({ values: ema(cl, 9), color: '#a3e635', label: 'EMA9' });
-  if (has('ema21')) overlays.push({ values: ema(cl, 21), color: '#fb7185', label: 'EMA21' });
+  if (has('ema21')) overlays.push({ values: ema(cl, 21), color: '#22d3ee', label: 'EMA21' });
   if (has('bb')) {
     const b = bollinger(cl);
     bands.push({ upper: b.upper, lower: b.lower, color: '#8b5cf6' });

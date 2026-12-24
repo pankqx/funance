@@ -61,7 +61,7 @@ export function ExpectancyWidget() {
   const [risk, setRisk] = useState(1);
   const [seed, setSeed] = useState(3);
   const sim = useMemo(() => simulateTraders({ winRate: win / 100, rr, riskPct: risk, trades: 200, runs: 1000, ruinPct: 50, seed }), [win, rr, risk, seed]);
-  const colors = ['var(--accent)', 'var(--accent2)', 'var(--up)', 'var(--down)', '#38bdf8', '#f472b6', '#a3e635', '#facc15'];
+  const colors = ['var(--accent)', 'var(--accent2)', 'var(--up)', 'var(--down)', '#38bdf8', '#f97316', '#a3e635', '#facc15'];
   return (
     <WidgetFrame title="Edge simulator: 1,000 traders, same rules" note="Same rules, different luck. Look at how far apart the paths end. Ruin here means losing half the account.">
       <div className="grid3">

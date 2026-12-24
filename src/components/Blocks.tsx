@@ -1,6 +1,7 @@
 import type { Block } from '../content/types';
 import { rich } from './RichText';
 import { WIDGETS } from './widgets';
+import { Check, Flow, Stepper } from './diagrams';
 
 const CALLOUT_TITLE = { tip: 'Tip', warn: 'Warning', india: 'India angle', myth: 'Myth buster', pro: 'Pro insight' } as const;
 
@@ -51,6 +52,12 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
                 <ul>{b.items.map((k, j) => <li key={j}>{rich(k)}</li>)}</ul>
               </div>
             );
+          case 'flow':
+            return <Flow key={i} title={b.title} nodes={b.nodes} edges={b.edges} note={b.note} />;
+          case 'stepper':
+            return <Stepper key={i} title={b.title} steps={b.steps} />;
+          case 'check':
+            return <Check key={i} q={b.q} options={b.options} answer={b.answer} why={b.why} />;
           case 'widget': {
             const W = WIDGETS[b.w];
             return W ? <W key={i} {...(b.props ?? {})} /> : null;
