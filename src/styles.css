@@ -302,7 +302,8 @@ table.tbl td.num { font-family: var(--mono); text-align: right; }
 .hero-art { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
 .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
 @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
-.anim-candles rect, .anim-candles line { transform-origin: bottom; animation: grow 0.6s ease both; }
+.anim-candles { display: block; width: 100%; max-height: 120px; margin-bottom: 6px; }
+.anim-candles rect, .anim-candles line { transform-box: fill-box; transform-origin: center bottom; animation: grow 0.6s ease both; }
 @keyframes grow { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
 .ticker { display: flex; gap: 28px; overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); color: var(--muted); font-family: var(--mono); font-size: 0.85rem; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 24px 0; }
 .ticker-inner { display: inline-flex; gap: 28px; animation: scroll 40s linear infinite; }
