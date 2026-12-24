@@ -3,6 +3,14 @@ import { useState } from 'react';
 import { ALL_LESSONS, TRACKS, CONTENT_CHECKED } from '../content';
 import { useApp } from '../lib/store';
 
+/** The recommended order, from zero to trading. */
+const STAGES: { name: string; why: string; ids: string[] }[] = [
+  { name: 'Start from zero', why: 'Money basics, how the Indian market works, and your first (paper) trade, click by click.', ids: ['foundations', 'market', 'firsttrade'] },
+  { name: 'Read the market', why: 'Charts, then risk, then indicators. Risk comes before any strategy.', ids: ['charts', 'risk', 'indicators'] },
+  { name: 'Trade with a plan', why: 'The mindset that keeps you alive, and complete playbooks with honest backtests.', ids: ['mindset', 'strategies'] },
+  { name: 'Go further', why: 'Business analysis, Bitcoin and crypto, futures and options, and market technology.', ids: ['fundamentals', 'crypto', 'derivatives', 'tech'] },
+];
+
 export default function Learn() {
   const s = useApp();
   const [query, setQuery] = useState('');
@@ -41,21 +49,36 @@ export default function Learn() {
           )}
         </div>
       )}
-      <div className="cards">
-        {TRACKS.map((t) => {
-          const d = t.lessons.filter((l) => s.lessons[l.id]).length;
-          const mins = t.lessons.reduce((a, l) => a + l.minutes, 0);
-          return (
-            <Link key={t.id} to={`/learn/${t.id}`} className="card track-card" style={{ ['--tc' as string]: t.color }}>
-              <div className="track-glyph">{t.glyph}</div>
-              <h3>{t.title}</h3>
-              <p>{t.blurb}</p>
-              <div className="progress"><span style={{ width: `${(d / t.lessons.length) * 100}%` }} /></div>
-              <div className="track-foot"><span className={`pill lvl-${t.level.split(' ')[0]}`}>{t.level}</span><span>{d}/{t.lessons.length} · {Math.round(mins / 6) / 10} h</span></div>
-            </Link>
-          );
-        })}
-      </div>
+      <ol className="roadmap">
+        {STAGES.map((stage, si) => (
+          <li key={stage.name} className="stage">
+            <div className="stage-head">
+              <span className="stage-n">{si + 1}</span>
+              <div>
+                <h2>{stage.name}</h2>
+                <p className="muted">{stage.why}</p>
+              </div>
+            </div>
+            <div className="stage-tracks">
+              {stage.ids.map((id) => TRACKS.find((t) => t.id === id)).filter((t): t is (typeof TRACKS)[number] => !!t).map((t) => {
+                const d = t.lessons.filter((l) => s.lessons[l.id]).length;
+                const mins = t.lessons.reduce((a, l) => a + l.minutes, 0);
+                return (
+                  <Link key={t.id} to={`/learn/${t.id}`} className="card track-card" style={{ ['--tc' as string]: t.color }}>
+                    <div className="row" style={{ gap: 12 }}>
+                      <div className="track-glyph">{t.glyph}</div>
+                      <h3 style={{ margin: 0, flex: 1 }}>{t.title}</h3>
+                    </div>
+                    <p>{t.blurb}</p>
+                    <div className="progress"><span style={{ width: `${(d / t.lessons.length) * 100}%` }} /></div>
+                    <div className="track-foot"><span className={`pill lvl-${t.level.split(' ')[0]}`}>{t.level}</span><span>{d}/{t.lessons.length} lessons · {Math.round(mins / 6) / 10} h</span></div>
+                  </Link>
+                );
+              })}
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

@@ -6,6 +6,9 @@ import CandleChart from '../components/CandleChart';
 import { generateSeries, INSTRUMENTS, SCENARIOS } from '../lib/market';
 import { buildStudies } from '../lib/studies';
 import { LABS } from './Labs';
+import { Flow } from '../components/diagrams';
+import { MISSIONS } from '../lib/guided';
+import { n } from '../content/helpers';
 
 export default function Home() {
   const s = useApp();
@@ -20,7 +23,7 @@ export default function Home() {
         <div>
           <div className="eyebrow">Free · Indian markets · zero to master</div>
           <h1>Learn markets the way traders do: <em>by doing.</em></h1>
-          <p className="hero-sub">Ticklore takes you from "what is a share?" to options Greeks, Bitcoin mining and a written trading plan, with interactive lessons, chart labs and risk-free paper trading built around the Indian market.</p>
+          <p className="hero-sub">Ticklore takes you from "what is a share?" to options Greeks, Bitcoin mining and a written trading plan, with step-by-step diagrams, guided chart labs and risk-free paper trading built around the Indian market.</p>
           <div className="row" style={{ marginTop: 18 }}>
             {s.profile ? (
               <Link to="/plan" className="btn primary big">Open my plan →</Link>
@@ -33,7 +36,8 @@ export default function Home() {
             <span className="pill">{TRACKS.length} tracks</span>
             <span className="pill">{ALL_LESSONS.length} lessons</span>
             <span className="pill">{Math.round(TOTAL_MINUTES / 60)}+ hours</span>
-            <span className="pill">8 labs</span>
+            <span className="pill">{MISSIONS.length} guided labs</span>
+            <span className="pill">{LABS.length} open labs</span>
             <span className="pill">No sign-up</span>
           </div>
         </div>
@@ -56,15 +60,47 @@ export default function Home() {
       <section className="section">
         <div className="section-head">
           <div>
-            <div className="eyebrow">How it works</div>
-            <h2>Four steps, from curious to confident</h2>
+            <div className="eyebrow">Your path</div>
+            <h2>From knowing nothing to your first real trade</h2>
+            <p>Press Walk through to see the road, one step at a time. This is how every lesson works too.</p>
           </div>
         </div>
-        <div className="cards">
-          <div className="card feature"><span className="ic">🧭</span><h3>1 · Tell us about you</h3><p className="muted">A 3-minute profile: goals, experience, money situation, time and a short placement quiz.</p></div>
-          <div className="card feature"><span className="ic">🗺️</span><h3>2 · Get your plan</h3><p className="muted">A phase-by-phase learning plan, a readiness score, personal risk rules and a daily routine.</p></div>
-          <div className="card feature"><span className="ic">🧪</span><h3>3 · Learn by playing</h3><p className="muted">Every lesson has live widgets. Labs let you read charts, backtest, paper trade and mine a block.</p></div>
-          <div className="card feature"><span className="ic">🧘</span><h3>4 · Build the mindset</h3><p className="muted">Daily check-ins, a trading journal and rules that protect you from your own biases.</p></div>
+        <Flow
+          title="The Ticklore road"
+          nodes={[
+            n('s', 'You know nothing yet', 0, 1, 'start', 'Perfect. Every lesson starts from zero and defines every word the first time it appears.'),
+            n('b', 'Money and market basics', 1, 1, 'step', 'Inflation, compounding, emergency funds, then how NSE, BSE, SEBI, demat accounts and orders work.'),
+            n('c', 'Read charts in guided labs', 2, 1, 'step', 'Candles, trends, support and resistance, volume and indicators, practised in guided labs with hints and a score.'),
+            n('r', 'Learn risk before trading', 3, 1, 'step', 'Position sizing, stop-losses, expectancy and drawdowns. This is what keeps the few long-term traders alive.'),
+            n('p', 'Paper trade in the Replay Lab', 4, 1, 'step', 'Trade a hidden simulated market bar by bar with your rules. Journal every trade.'),
+            n('q', 'Steady on paper for months?', 5, 1, 'decision', 'Be honest. A few lucky weeks prove nothing. Look at 100+ trades and your rule-following.'),
+            n('no', 'Stay on paper, fix leaks', 6, 0, 'bad', 'Read your journal, find the repeating mistake, fix one thing at a time. Most learners stay here, and that is fine.'),
+            n('yes', 'Start tiny with real money', 6, 2, 'good', 'Use money you can afford to lose, risk 1% or less per trade, and scale up only slowly. Most active traders still lose money.'),
+          ]}
+          edges={[
+            { from: 's', to: 'b' }, { from: 'b', to: 'c' }, { from: 'c', to: 'r' }, { from: 'r', to: 'p' }, { from: 'p', to: 'q' },
+            { from: 'q', to: 'no', label: 'Not yet' }, { from: 'q', to: 'yes', label: 'Yes' },
+          ]}
+        />
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <div className="eyebrow">Guided labs</div>
+            <h2>Chart reading, like a science lab</h2>
+            <p>Each lab gives you a goal and tasks on a simulated chart. Click candles and prices, get hints, earn a score.</p>
+          </div>
+          <Link to="/labs" className="btn">All labs →</Link>
+        </div>
+        <div className="mission-path">
+          {MISSIONS.slice(0, 4).map((m, i) => (
+            <Link key={m.id} to={`/labs/guided/${m.id}`} className="mission-card" style={{ ['--tc' as string]: m.color }}>
+              <span className="mission-n">{i + 1}</span>
+              <span className="mission-body"><strong>{m.title}</strong><small>{m.skill} · {m.minutes} min</small></span>
+              <span className="mission-best">{s.guided[m.id] != null ? `${s.guided[m.id]}/100` : 'Start →'}</span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -95,7 +131,7 @@ export default function Home() {
       <section className="section">
         <div className="section-head">
           <div>
-            <div className="eyebrow">Labs</div>
+            <div className="eyebrow">Open labs</div>
             <h2>Practise with zero risk</h2>
             <p>Simulated markets, real skills. Nothing here can lose you a rupee.</p>
           </div>
