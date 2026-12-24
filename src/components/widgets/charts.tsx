@@ -68,7 +68,7 @@ export function CandleWidget() {
 function presetSeries(preset: string, seed: number): Candle[] {
   const pat = PATTERNS.find((p) => p.id === preset);
   if (pat) return shapedSeries(pat.points, seed, 120);
-  if (preset === 'trend') return quickSeries(seed, 220, 1000, 0.015, 0.002);
+  if (preset === 'trend' || preset === 'steady') return quickSeries(seed, 220, 1000, 0.015, 0.002);
   if (preset === 'down') return quickSeries(seed, 220, 1000, 0.016, -0.0018);
   if (preset === 'range') return shapedSeries(PATTERNS[2].points, seed, 200, 1000, 0.2, 0.008);
   return quickSeries(seed, 260, 1000, 0.018, 0.0006);
