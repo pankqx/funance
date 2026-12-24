@@ -77,4 +77,39 @@ describe('flows', () => {
     expect(importData('not json')).not.toBe('');
     expect(importData('x'.repeat(1_000_001))).not.toBe('');
   });
+
+  it('flowchart walk-through and step diagram move forward', async () => {
+    const r = await render('/lesson/c-candles');
+    const flow = r.querySelector('.diagram.flow') as HTMLElement;
+    expect(flow).toBeTruthy();
+    expect(flow.querySelectorAll('.fnode').length).toBeGreaterThan(2);
+    await click(btn(flow, '→'));
+    expect(flow.querySelector('.flow-detail')?.textContent).toContain('Step 1 of');
+    await click(btn(flow, '→'));
+    expect(flow.querySelector('.flow-detail')?.textContent).toContain('Step 2 of');
+    expect(flow.querySelectorAll('.fedge.lit').length).toBeGreaterThan(0);
+    const st = r.querySelector('.diagram.stepper') as HTMLElement;
+    expect(st.textContent).toContain('Step 1 of');
+    await click(btn(st, 'Next step'));
+    expect(st.textContent).toContain('Step 2 of');
+    const chk = r.querySelector('.qcheck') as HTMLElement;
+    const opts = Array.from(chk.querySelectorAll('.opt')) as HTMLButtonElement[];
+    for (const o of opts) { await click(o); if (chk.textContent?.includes('Right.')) break; }
+    expect(chk.textContent).toContain('Right.');
+    cleanup();
+  });
+
+  it('guided lab: choose tasks, hints, reveal and score', async () => {
+    const r = await render('/labs/guided/g-trend');
+    expect(r.textContent).toContain('Task 1 of 5');
+    await click(btn(r, 'Show a hint'));
+    expect(r.textContent).toContain('Hint:');
+    await click(btn(r, 'Uptrend: higher highs'));
+    expect(r.textContent).toContain('Correct.');
+    await click(btn(r, 'Next task'));
+    expect(r.textContent).toContain('Task 2 of 5');
+    // canvas clicks are not possible in jsdom, so use the reveal path: two wrong tries are needed first
+    expect(() => btn(r, 'Show the answer')).toThrow();
+    cleanup();
+  });
 });

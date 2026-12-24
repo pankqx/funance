@@ -80,6 +80,8 @@ export interface AppState {
   checkins: Checkin[];
   rules: string[];
   replays: ReplaySummary[];
+  /** Best score (0-100) per guided lab mission. */
+  guided: Record<string, number>;
   badges: string[];
   theme: 'dark' | 'light';
   notes: Record<string, string>;

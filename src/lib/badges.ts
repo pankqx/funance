@@ -1,5 +1,6 @@
 import { TRACKS } from '../content';
 import { awardBadge, getState } from './store';
+import { MISSIONS } from './guided';
 
 export const BADGES: { id: string; name: string; icon: string; how: string }[] = [
   { id: 'first-step', name: 'First step', icon: '👣', how: 'Finish your first lesson' },
@@ -16,6 +17,8 @@ export const BADGES: { id: string; name: string; icon: string; how: string }[] =
   { id: 'journal-10', name: 'Journal keeper', icon: '📓', how: 'Write 10 journal entries' },
   { id: 'checkin-7', name: 'Steady', icon: '🌱', how: 'Do 7 daily check-ins' },
   { id: 'miner', name: 'Block miner', icon: '⛏️', how: 'Mine a block in the Blockchain Lab' },
+  { id: 'guided-1', name: 'Lab rat', icon: '🧪', how: 'Finish a guided lab' },
+  { id: 'guided-all', name: 'Chart reader', icon: '🔭', how: 'Score 70 or more in every guided lab' },
   { id: 'streak-7', name: 'Week streak', icon: '🔥', how: 'Learn on 7 days in a row' },
 ];
 
@@ -38,6 +41,8 @@ export function checkProgressBadges(): string[] {
     }
   }
   if (s.profile) give('profiled');
+  if (Object.keys(s.guided).length >= 1) give('guided-1');
+  if (MISSIONS.every((m) => (s.guided[m.id] ?? 0) >= 70)) give('guided-all');
   if (s.journal.length >= 10) give('journal-10');
   if (s.checkins.length >= 7) give('checkin-7');
   return earned;

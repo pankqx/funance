@@ -34,6 +34,7 @@ export function defaultState(): AppState {
     checkins: [],
     rules: [...DEFAULT_RULES],
     replays: [],
+    guided: {},
     badges: [],
     theme: 'dark',
     notes: {},
@@ -147,6 +148,12 @@ export function sanitizeState(raw: unknown): AppState {
     checkins: arr(s.checkins).slice(-MAX_CHECKINS).map(cleanCheckin),
     rules: rules.length ? rules : d.rules,
     replays: arr(s.replays).slice(-MAX_REPLAYS).map(cleanReplay),
+    guided: Object.fromEntries(
+      Object.entries(obj(s.guided))
+        .filter(([k, v]) => SAFE_ID.test(k) && typeof v === 'number' && Number.isFinite(v))
+        .slice(0, 100)
+        .map(([k, v]) => [k, Math.round(Math.min(100, Math.max(0, v as number)))]),
+    ),
     badges: arr(s.badges).map((b) => str(b, 40)).filter((b) => SAFE_ID.test(b)).slice(0, 100),
     theme: oneOf(s.theme, ['dark', 'light'] as const, 'dark'),
     notes,
@@ -277,6 +284,15 @@ export function addReplay(r: Omit<ReplaySummary, 'id' | 'at'>) {
   const clean = cleanReplay({ ...r, id: Math.random().toString(36).slice(2, 12), at: new Date().toISOString() });
   setState((s) => ({ ...s, replays: [...s.replays, clean].slice(-MAX_REPLAYS), xp: s.xp + 25 }));
   markActive();
+}
+
+/** Save a guided-lab score; keeps the best one and gives XP the first time. */
+export function saveGuided(id: string, score: number): boolean {
+  if (!SAFE_ID.test(id)) return false;
+  const sc = Math.round(Math.min(100, Math.max(0, score)));
+  const prev = state.guided[id];
+  setState((s) => ({ ...s, guided: { ...s.guided, [id]: Math.max(prev ?? 0, sc) }, xp: s.xp + (prev == null ? 40 : 0) }));
+  return prev == null || sc > prev;
 }
 
 export function awardBadge(id: string) {

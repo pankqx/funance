@@ -53,6 +53,7 @@ const OptionsLab = lazyLab(() => import('./labs/OptionsLab'));
 const PatternLab = lazyLab(() => import('./labs/PatternLab'));
 const BlockchainLab = lazyLab(() => import('./labs/BlockchainLab'));
 const MoneyLab = lazyLab(() => import('./labs/MoneyLab'));
+const GuidedLab = lazyLab(() => import('./labs/GuidedLab'));
 
 export default function App() {
   const s = useApp();
@@ -115,6 +116,7 @@ export default function App() {
             <Route path="/labs/patterns" element={<PatternLab />} />
             <Route path="/labs/blockchain" element={<BlockchainLab />} />
             <Route path="/labs/money" element={<MoneyLab />} />
+            <Route path="/labs/guided/:missionId" element={<GuidedLab />} />
             <Route path="/start" element={<Onboard />} />
             <Route path="/plan" element={<PlanPage />} />
             <Route path="/mindset" element={<Mindset />} />
