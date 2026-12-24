@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, type ComponentType } from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { NavLink, Route, Routes, useLocation, Link } from 'react-router-dom';
 import { levelFor, markActive, setTheme, streak, useApp } from './lib/store';
 import Home from './pages/Home';
@@ -15,14 +16,43 @@ import Me from './pages/Me';
 import NotFound from './pages/NotFound';
 import { Logo } from './components/Logo';
 
-const ChartLab = lazy(() => import('./labs/ChartLab'));
-const ReplayLab = lazy(() => import('./labs/ReplayLab'));
-const BacktestLab = lazy(() => import('./labs/BacktestLab'));
-const RiskLab = lazy(() => import('./labs/RiskLab'));
-const OptionsLab = lazy(() => import('./labs/OptionsLab'));
-const PatternLab = lazy(() => import('./labs/PatternLab'));
-const BlockchainLab = lazy(() => import('./labs/BlockchainLab'));
-const MoneyLab = lazy(() => import('./labs/MoneyLab'));
+
+/** After a new deploy, an open tab may ask for lab files that no longer exist.
+ * Reload once to fetch the new version instead of failing. */
+function lazyLab(load: () => Promise<{ default: ComponentType }>) {
+  return lazy(async () => {
+    const key = 'ticklore:chunk-reload';
+    const flag = (v?: string | null) => {
+      try {
+        if (v === undefined) return sessionStorage.getItem(key);
+        if (v === null) sessionStorage.removeItem(key);
+        else sessionStorage.setItem(key, v);
+      } catch { /* storage blocked */ }
+      return null;
+    };
+    try {
+      const mod = await load();
+      flag(null);
+      return mod;
+    } catch (err) {
+      if (!flag()) {
+        flag('1');
+        window.location.reload();
+        return new Promise<never>(() => {});
+      }
+      throw err;
+    }
+  });
+}
+
+const ChartLab = lazyLab(() => import('./labs/ChartLab'));
+const ReplayLab = lazyLab(() => import('./labs/ReplayLab'));
+const BacktestLab = lazyLab(() => import('./labs/BacktestLab'));
+const RiskLab = lazyLab(() => import('./labs/RiskLab'));
+const OptionsLab = lazyLab(() => import('./labs/OptionsLab'));
+const PatternLab = lazyLab(() => import('./labs/PatternLab'));
+const BlockchainLab = lazyLab(() => import('./labs/BlockchainLab'));
+const MoneyLab = lazyLab(() => import('./labs/MoneyLab'));
 
 export default function App() {
   const s = useApp();
@@ -69,6 +99,7 @@ export default function App() {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
+        <ErrorBoundary resetKey={loc.pathname}>
         <Suspense fallback={<p className="muted">Loading the lab…</p>}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -93,6 +124,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
+        </ErrorBoundary>
       </main>
       <footer className="footer">
         <div className="footer-inner">
