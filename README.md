@@ -9,7 +9,7 @@
 | Part | What it does |
 |---|---|
 | **Personal plan** | A 5-step profile (experience, goals, money situation, temperament, time) plus a 6-question placement quiz. Produces a level, a persona, a 0–100 trading-readiness score, safety-first steps, personal risk rules sized to the learner's capital, a 4-phase roadmap with weeks, a daily routine and milestones. |
-| **Curriculum** | 12 tracks, 85 lessons taught from zero (including the 8-lesson "Your First Trade, Step by Step" track), quizzes after every lesson, glossary of 84 terms, dated rule-update log. |
+| **Curriculum** | 12 tracks, 86 lessons taught from zero (including the 8-lesson "Your First Trade, Step by Step" track), quizzes after every lesson, glossary of 84 terms, dated rule-update log. |
 | **Interactive widgets** | 19 in-lesson widgets: compounding, inflation, SIP vs lump sum, emergency fund, trading costs, P/E, candle builder, live indicator charts, pattern gallery, order book, position sizer, loss recovery, 1,000-trader edge simulator, leverage, option payoff, bias trainer, SHA-256, mining, Bitcoin halving. |
 | **Diagrams** | Every lesson has at least one animated, clickable flowchart, a step-by-step diagram with candle, line or bar pictures, and a quick check. |
 | **8 guided labs** | Chart-reading virtual labs with a goal, tasks on a simulated chart (click candles and prices), hints, instant checks and a score: candles, trend structure, support and resistance, volume, moving averages, RSI and divergence, planning a trade, double top. |
