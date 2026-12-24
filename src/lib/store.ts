@@ -154,9 +154,18 @@ export function sanitizeState(raw: unknown): AppState {
   };
 }
 
+// Some browsers throw on any access to localStorage (blocked cookies, sandboxed frames).
+function storage(): Storage | null {
+  try {
+    return typeof window !== 'undefined' && window.localStorage ? window.localStorage : null;
+  } catch {
+    return null;
+  }
+}
+
 function load(): AppState {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = storage()?.getItem(KEY);
     if (!raw) return defaultState();
     return sanitizeState(JSON.parse(raw));
   } catch {
@@ -164,12 +173,12 @@ function load(): AppState {
   }
 }
 
-let state: AppState = typeof localStorage !== 'undefined' ? load() : defaultState();
+let state: AppState = load();
 const listeners = new Set<() => void>();
 
 function persist() {
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    storage()?.setItem(KEY, JSON.stringify(state));
   } catch {
     // Storage full or blocked (private mode). The app keeps working in memory.
   }

@@ -468,16 +468,28 @@ export default function CandleChart(props: Props) {
     }
   }, [candles, overlays, bands, panels, markers, hlines, volume, width, height, totalH, start, end, geom, range, hover, themeTick, lineMode]);
 
-  const onWheel = (e: React.WheelEvent) => {
-    if (!interactive) return;
-    if (!e.shiftKey && !e.ctrlKey && Math.abs(e.deltaY) < Math.abs(e.deltaX)) {
-      setOffset((o) => Math.min(maxOffset, Math.max(0, o + Math.round(e.deltaX / geom.barW))));
-      return;
-    }
-    if (!e.ctrlKey && !e.shiftKey) return; // let the page scroll normally
-    e.preventDefault();
-    setCount((c) => Math.min(n, Math.max(20, Math.round(c * (e.deltaY > 0 ? 1.15 : 0.87)))));
-  };
+  // Wheel: horizontal scroll pans; Ctrl/Shift + wheel zooms. Attached natively
+  // because React's wheel listeners are passive and cannot preventDefault.
+  const wheelState = useRef({ maxOffset, barW: geom.barW, n, interactive });
+  wheelState.current = { maxOffset, barW: geom.barW, n, interactive };
+  useEffect(() => {
+    const cv = canvasRef.current;
+    if (!cv) return;
+    const onWheel = (e: WheelEvent) => {
+      const w = wheelState.current;
+      if (!w.interactive) return;
+      if (!e.shiftKey && !e.ctrlKey && Math.abs(e.deltaY) < Math.abs(e.deltaX)) {
+        e.preventDefault();
+        setOffset((o) => Math.min(w.maxOffset, Math.max(0, o + Math.round(e.deltaX / w.barW))));
+        return;
+      }
+      if (!e.ctrlKey && !e.shiftKey) return; // let the page scroll normally
+      e.preventDefault();
+      setCount((c) => Math.min(w.n, Math.max(20, Math.round(c * (e.deltaY > 0 ? 1.15 : 0.87)))));
+    };
+    cv.addEventListener('wheel', onWheel, { passive: false });
+    return () => cv.removeEventListener('wheel', onWheel);
+  }, []);
 
   const local = (e: React.PointerEvent) => {
     const r = (e.currentTarget as HTMLCanvasElement).getBoundingClientRect();
@@ -515,7 +527,6 @@ export default function CandleChart(props: Props) {
           }
         }}
         onPointerLeave={() => setHover(null)}
-        onWheel={onWheel}
       />
       {interactive && n > 20 && (
         <div className="chart-ctrl">
