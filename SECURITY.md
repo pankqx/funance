@@ -12,6 +12,7 @@ Ticklore is a static, client-only web app. This is what was reviewed on 24 Decem
 | Runaway loops | Mining demos hashing forever | Loops are capped, yield to the page and stop when the user leaves. |
 | Network / tracking | Leaking learner data | The app makes no network requests at all. |
 | Dependencies | Supply chain | Only `react`, `react-dom` and `react-router-dom` at runtime; lockfile committed; `npm audit` reported 0 vulnerabilities. |
+| New code, 24 December 2026 redesign | Flowcharts, step diagrams, quick checks and guided labs | Diagrams are drawn as React SVG from lesson data (no HTML strings); text goes through the same safe parser. Guided lab scores are stored as a whitelisted id-to-number map, clamped to 0-100 and capped at 100 entries in `sanitizeState`. No new dependencies; `npm audit` still 0. |
 | Source maps | Exposing source | Disabled in production builds. |
 | Clickjacking | Framing by another site | GitHub Pages cannot send `frame-ancestors` headers. The only destructive action (delete all data) needs a two-step confirmation, so the impact is low. If the app moves to a host with header support, add `Content-Security-Policy: frame-ancestors 'none'`. |
 | Financial regulation | Being seen as advice | No real prices, no securities named for buying or selling, education-only disclaimers on every page. |
