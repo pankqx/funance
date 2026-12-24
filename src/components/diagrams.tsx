@@ -124,7 +124,7 @@ export function Flow({ title, nodes, edges, note }: { title: string; nodes: Flow
   const idx = (id: string) => nodes.findIndex((nd) => nd.id === id);
 
   return (
-    <figure className="diagram flow" aria-label={`Flowchart: ${title}`}>
+    <figure className={`diagram flow cols-${cols}`} aria-label={`Flowchart: ${title}`}>
       <figcaption className="diagram-head">
         <span className="diagram-tag">Flowchart</span>
         <h4>{title}</h4>
