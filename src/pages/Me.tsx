@@ -1,7 +1,8 @@
+import { ThemeChooser } from '../components/ThemePicker';
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ALL_LESSONS, TRACKS } from '../content';
-import { exportData, importData, LEVELS, levelFor, MAX_IMPORT_BYTES, resetAll, setTheme, streak, useApp } from '../lib/store';
+import { exportData, importData, LEVELS, levelFor, MAX_IMPORT_BYTES, resetAll, streak, useApp } from '../lib/store';
 import { BADGES } from '../lib/badges';
 import { Stat } from '../components/ui';
 
@@ -76,7 +77,7 @@ export default function Me() {
       <div className="card">
         <h3>Settings and data</h3>
         <div className="row">
-          <button className="btn" type="button" onClick={() => setTheme(s.theme === 'dark' ? 'light' : 'dark')}>Theme: {s.theme === 'dark' ? 'Dark' : 'Light'}</button>
+          <div style={{ width: '100%' }}><ThemeChooser /></div>
           <button className="btn" type="button" onClick={doExport}>Download backup</button>
           <button className="btn" type="button" onClick={() => fileRef.current?.click()}>Restore from backup</button>
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={onFile} />

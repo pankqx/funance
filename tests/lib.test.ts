@@ -87,6 +87,9 @@ describe('store sanitizer', () => {
     expect(Object.keys(s.lessons)).toEqual(['f-compounding']);
     expect(s.lessons['f-compounding'].score).toBe(100);
     expect(s.theme).toBe('dark');
+    expect(s.accent).toBe('blue');
+    expect(sanitizeState({ v: 1, accent: 'teal' }).accent).toBe('teal');
+    expect(sanitizeState({ v: 1, accent: 'pink' }).accent).toBe('blue');
     expect(s.journal[0].note.length).toBe(2000);
     expect(s.journal[0].entry).toBe(0);
     expect(s.rules.length).toBeGreaterThan(0);

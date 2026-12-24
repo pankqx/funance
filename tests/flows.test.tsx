@@ -112,4 +112,17 @@ describe('flows', () => {
     expect(() => btn(r, 'Show the answer')).toThrow();
     cleanup();
   });
+
+  it('theme picker switches colour theme and mode', async () => {
+    const r = await render('/');
+    const open = r.querySelector('button[aria-label="Theme and colours"]') as HTMLButtonElement;
+    await click(open);
+    await click(btn(r, /Lagoon teal/));
+    expect(getState().accent).toBe('teal');
+    expect(document.documentElement.getAttribute('data-accent')).toBe('teal');
+    await click(btn(r, /Light/));
+    expect(getState().theme).toBe('light');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    cleanup();
+  });
 });

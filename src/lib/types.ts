@@ -84,6 +84,8 @@ export interface AppState {
   guided: Record<string, number>;
   badges: string[];
   theme: 'dark' | 'light';
+  /** Colour theme id from lib/themes. */
+  accent: import('./themes').AccentId;
   notes: Record<string, string>;
   /** Plan tier kept for the future. Everything is free today. */
   tier: 'free';

@@ -103,7 +103,7 @@ export default function CandleChart(props: Props) {
     });
     ro.observe(el);
     const mo = new MutationObserver(() => setThemeTick((t) => t + 1));
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-accent'] });
     return () => {
       ro.disconnect();
       mo.disconnect();

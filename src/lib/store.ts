@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import type { AppState, Checkin, JournalEntry, Profile, ReplaySummary } from './types';
 import { todayKey } from './format';
+import { ACCENT_IDS, type AccentId } from './themes';
 
 // Everything a learner does stays in their own browser (localStorage).
 // Nothing is sent to any server. Data read back is always validated, because
@@ -37,6 +38,7 @@ export function defaultState(): AppState {
     guided: {},
     badges: [],
     theme: 'dark',
+    accent: 'blue',
     notes: {},
     tier: 'free',
   };
@@ -156,6 +158,7 @@ export function sanitizeState(raw: unknown): AppState {
     ),
     badges: arr(s.badges).map((b) => str(b, 40)).filter((b) => SAFE_ID.test(b)).slice(0, 100),
     theme: oneOf(s.theme, ['dark', 'light'] as const, 'dark'),
+    accent: oneOf(s.accent, ACCENT_IDS, 'blue'),
     notes,
     tier: 'free',
   };
@@ -303,6 +306,11 @@ export function awardBadge(id: string) {
 
 export function setTheme(theme: 'dark' | 'light') {
   setState((s) => ({ ...s, theme }));
+}
+
+export function setAccent(accent: AccentId) {
+  if (!ACCENT_IDS.includes(accent)) return;
+  setState((s) => ({ ...s, accent }));
 }
 
 export function saveNote(lessonId: string, text: string) {

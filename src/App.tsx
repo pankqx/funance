@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, type ComponentType } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { NavLink, Route, Routes, useLocation, Link } from 'react-router-dom';
-import { levelFor, markActive, setTheme, streak, useApp } from './lib/store';
+import { levelFor, markActive, streak, useApp } from './lib/store';
+import ThemePicker from './components/ThemePicker';
 import Home from './pages/Home';
 import Learn from './pages/Learn';
 import TrackPage from './pages/TrackPage';
@@ -63,7 +64,8 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', s.theme);
-  }, [s.theme]);
+    document.documentElement.setAttribute('data-accent', s.accent);
+  }, [s.theme, s.accent]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -94,9 +96,7 @@ export default function App() {
             <span className="xp-text">{s.xp} XP</span>
             <span aria-label={`${st} day streak`}>🔥{st}</span>
           </Link>
-          <button className="icon-btn" type="button" aria-label={s.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setTheme(s.theme === 'dark' ? 'light' : 'dark')}>
-            {s.theme === 'dark' ? '☀' : '☾'}
-          </button>
+          <ThemePicker />
         </div>
       </header>
       <main id="main" tabIndex={-1}>
