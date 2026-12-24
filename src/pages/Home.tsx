@@ -7,27 +7,6 @@ import { generateSeries, INSTRUMENTS, SCENARIOS } from '../lib/market';
 import { buildStudies } from '../lib/studies';
 import { LABS } from './Labs';
 
-function HeroCandles() {
-  const bars = [
-    [40, 70, 30, 60], [60, 72, 52, 55], [55, 80, 50, 78], [78, 95, 74, 90], [90, 92, 70, 74], [74, 86, 66, 84], [84, 110, 82, 106], [106, 112, 96, 100], [100, 124, 98, 120], [120, 140, 116, 136],
-  ];
-  return (
-    <svg viewBox="0 0 300 160" className="anim-candles" role="img" aria-label="Animated candlesticks">
-      {bars.map(([o, h, l, c], i) => {
-        const x = 18 + i * 28;
-        const y = (v: number) => 150 - v;
-        const up = c >= o;
-        return (
-          <g key={i} style={{ animationDelay: `${i * 0.08}s` }}>
-            <line x1={x} x2={x} y1={y(h)} y2={y(l)} stroke={up ? 'var(--up)' : 'var(--down)'} strokeWidth="2" style={{ animationDelay: `${i * 0.08}s` }} />
-            <rect x={x - 8} width="16" y={y(Math.max(o, c))} height={Math.max(2, Math.abs(c - o))} fill={up ? 'var(--up)' : 'var(--down)'} rx="2" style={{ animationDelay: `${i * 0.08}s` }} />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
 export default function Home() {
   const s = useApp();
   const done = Object.keys(s.lessons).length;
@@ -59,8 +38,7 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-art">
-          <HeroCandles />
-          <CandleChart candles={candles} overlays={st.overlays} height={200} interactive={false} initialCount={140} rightPad={1} ariaLabel="Simulated index chart with moving averages" />
+          <CandleChart candles={candles} overlays={st.overlays} height={300} interactive={false} initialCount={140} rightPad={1} ariaLabel="Simulated index chart with moving averages" />
           <p className="muted" style={{ fontSize: '0.78rem', margin: '6px 4px 0' }}>Simulated index with 21 EMA and 50 SMA. Every chart in Ticklore is simulated.</p>
         </div>
       </section>
