@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { LineSvg, Legend, NumberField, Segmented, Slider, Stat, WidgetFrame } from '../ui';
+import { LineSvg, NumberField, Segmented, Slider, Stat, WidgetFrame } from '../ui';
 import { rupees, rupeesShort } from '../../lib/format';
 import { expectedLosingStreak, simulateTraders } from '../../lib/montecarlo';
 import { blackScholes } from '../../lib/options';
