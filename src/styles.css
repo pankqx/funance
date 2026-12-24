@@ -327,7 +327,7 @@ table.tbl td.num { font-family: var(--mono); text-align: right; }
 /* ---------- home ---------- */
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; align-items: center; padding: 20px 0 10px; }
 .hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); letter-spacing: -0.03em; }
-.hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--teal)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--text))); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-sub { font-size: 1.15rem; color: var(--muted); max-width: 560px; }
 .hero-art { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
 .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
