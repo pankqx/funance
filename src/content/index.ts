@@ -10,11 +10,12 @@ import { mindset } from './lessons/mindset';
 import { derivatives } from './lessons/derivatives';
 import { crypto } from './lessons/crypto';
 import { tech } from './lessons/tech';
+import { firstTrade } from './lessons/firsttrade';
 
 /** Date the curriculum's facts and rules were last checked. */
 export const CONTENT_CHECKED = '24 December 2026';
 
-export const TRACKS: Track[] = [foundations, market, charts, risk, indicators, mindset, strategies, fundamentals, crypto, derivatives, tech];
+export const TRACKS: Track[] = [foundations, market, firstTrade, charts, risk, indicators, mindset, strategies, fundamentals, crypto, derivatives, tech];
 
 export const ALL_LESSONS: { lesson: Lesson; track: Track; index: number }[] = TRACKS.flatMap((t) => t.lessons.map((lesson, index) => ({ lesson, track: t, index })));
 

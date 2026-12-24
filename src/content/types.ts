@@ -28,7 +28,41 @@ export type Block =
   | { t: 'example'; title: string; x: string }
   | { t: 'table'; head: string[]; rows: string[][] }
   | { t: 'steps'; items: { title: string; x: string }[] }
-  | { t: 'keys'; items: string[] };
+  | { t: 'keys'; items: string[] }
+  | { t: 'flow'; title: string; nodes: FlowNode[]; edges: FlowEdge[]; note?: string }
+  | { t: 'stepper'; title: string; steps: StepItem[] }
+  | { t: 'check'; q: string; options: string[]; answer: number; why: string };
+
+/** A box in a flowchart. r = row (0 = top), c = column (0..2). */
+export interface FlowNode {
+  id: string;
+  label: string;
+  r: number;
+  c: number;
+  kind?: 'start' | 'step' | 'decision' | 'end' | 'good' | 'bad';
+  /** Shown when the learner clicks the box or the walkthrough reaches it. */
+  detail?: string;
+}
+
+export interface FlowEdge {
+  from: string;
+  to: string;
+  label?: string;
+}
+
+/** A tiny picture drawn for one step of a step diagram. */
+export type StepVisual =
+  | { kind: 'candles'; data: [number, number, number, number][]; mark?: number; level?: number; levelLabel?: string }
+  | { kind: 'line'; values: number[]; mark?: number; level?: number; levelLabel?: string }
+  | { kind: 'bars'; values: number[]; labels: string[]; unit?: string }
+  | { kind: 'big'; value: string; sub?: string; tone?: 'up' | 'down' | 'accent' }
+  | { kind: 'split'; left: [string, string]; right: [string, string] };
+
+export interface StepItem {
+  title: string;
+  x: string;
+  visual?: StepVisual;
+}
 
 export interface QuizQ {
   q: string;
